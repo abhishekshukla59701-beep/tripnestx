@@ -40,14 +40,14 @@ loadPackages().then(all => {
     <div class="two"><div><h2>Included</h2>${ul(p.inclusions)}</div><div><h2>Not included</h2>${ul(p.exclusions)}</div></div>
   </div>
   <aside class="side" id="quote"><form data-lead="package"><input type="hidden" name="Package" value="${esc(p.name)}"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <fieldset class="tier"><legend class="hint" style="margin-bottom:8px">Starting estimate per person</legend>${tiers.map((t, i) => `<label><input type="radio" name="Hotel level" value="${esc(t.label)} (from ${inr(t.price)})" ${i ? '' : 'checked'}>${esc(t.label)}<b>${inr(t.price)}</b></label>`).join('')}</fieldset>
+    <fieldset class="tier"><legend class="hint" style="margin-bottom:8px">${p.departs ? 'Price per person' : 'Starting estimate per person'}</legend>${tiers.map((t, i) => `<label><input type="radio" name="Hotel level" value="${esc(t.label)} (${p.departs ? '' : 'from '}${inr(t.price)})" ${i ? '' : 'checked'}>${esc(t.label)}<b>${inr(t.price)}</b></label>`).join('')}</fieldset>
     <div class="grid">
       <label class="f"><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required></label>
       <label class="f"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="98765 43210" required></label>
-      <label class="f"><span>Start date</span><input name="Travel date" type="date" min="${today()}"></label>
+      ${p.departs ? '<div class="f"><span>Leaves Delhi</span><b class="fix">' + longDate(p.departs) + '</b><input type="hidden" name="Travel date" value="' + p.departs + '"></div>' : '<label class="f"><span>Start date</span><input name="Travel date" type="date" min="' + today() + '"></label>'}
       <label class="f"><span>Travellers</span><select name="Travellers">${Array.from({ length: 20 }, (_, i) => '<option' + (i === 1 ? ' selected' : '') + '>' + (i + 1) + '</option>').join('')}</select></label>
-      <label class="f w4"><span>Pickup city</span><input name="Pickup city" maxlength="80"></label>
-      <button class="btn w4" type="submit">Get my quote</button>
+      ${p.departs ? '' : '<label class="f w4"><span>Pickup city</span><input name="Pickup city" maxlength="80"></label>'}
+      <button class="btn w4" type="submit">${p.departs ? 'Request my seat' : 'Get my quote'}</button>${p.departs ? '<p class="hint w4">We will call you to confirm your seat, the pickup point and the time. Pay nothing until then.</p>' : ''}
     </div></form></aside></div>
   <section class="states"><div class="wrap"><h2>You may also like</h2><div class="cards" style="margin-top:28px">${near.map(cardHtml).join('')}</div></div></section>`;
 }).catch(() => { $('#page').innerHTML = '<div class="wrap doc"><h1>This trip could not load</h1><p>Refresh the page, or message us on WhatsApp.</p></div>'; });

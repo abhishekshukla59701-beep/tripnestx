@@ -1494,6 +1494,122 @@
   ]
  },
  {
+  "id": "manali-group-trip-14-jan",
+  "name": "Manali Group Trip",
+  "slug": "manali-group-trip-14-jan",
+  "destination": "Snow near Manali",
+  "country": "India",
+  "state": "Himachal Pradesh",
+  "region": "North",
+  "cat": "Domestic",
+  "tags": [
+   "Adventure",
+   "Budget"
+  ],
+  "duration": {
+   "nights": 2,
+   "days": 3
+  },
+  "departs": "2027-01-14",
+  "pricing": {
+   "group": {
+    "price": 6000,
+    "label": "Group trip"
+   }
+  },
+  "startPrice": 6000,
+  "badge": "",
+  "img": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800&h=500&fit=crop",
+  "overview": "A small group trip from Delhi by tempo traveller. Come alone or with friends, meet new people, and share the snow.",
+  "highlights": [
+   "Mall Road",
+   "Hadimba Temple",
+   "Solang Valley",
+   "Snow play",
+   "Manikaran"
+  ],
+  "itinerary": [
+   {
+    "day": 1,
+    "title": "Delhi to Manali",
+    "meals": "",
+    "stay": "Manali",
+    "plan": [
+     [
+      "Travel",
+      "Leave Delhi by tempo traveller. It is a long drive, usually 12 to 14 hours."
+     ],
+     [
+      "Arrival",
+      "Check in at Manali and rest."
+     ]
+    ],
+    "tip": "Keep a jacket, snacks and any medicines in your hand bag."
+   },
+   {
+    "day": 2,
+    "title": "Manali sightseeing",
+    "meals": "",
+    "stay": "Manali",
+    "plan": [
+     [
+      "Morning",
+      "Hadimba Temple in the cedar forest."
+     ],
+     [
+      "Afternoon",
+      "Solang Valley and snow play, where there is snow."
+     ],
+     [
+      "Evening",
+      "Mall Road with the group."
+     ]
+    ],
+    "tip": "Paragliding, snow activities and snow clothes are paid there. Agree on the price first."
+   },
+   {
+    "day": 3,
+    "title": "Manikaran and return to Delhi",
+    "meals": "",
+    "stay": "",
+    "plan": [
+     [
+      "Morning",
+      "Leave Manali for Manikaran in the Parvati valley."
+     ],
+     [
+      "Afternoon",
+      "Manikaran Sahib and the hot springs."
+     ],
+     [
+      "Return",
+      "Drive back to Delhi through the night."
+     ]
+    ],
+    "tip": "Expect to reach Delhi the next morning, 17 January. Do not book anything early that day."
+   }
+  ],
+  "best": "",
+  "know": [
+   "This is a group trip, so you will travel with people you may not know.",
+   "Snow depends on the weather. No one can promise it.",
+   "Heavy snow can close roads and change the plan.",
+   "Carry a government photo ID for hotel check-in."
+  ],
+  "inclusions": [
+   "2 nights stay",
+   "2 breakfasts",
+   "2 dinners",
+   "Travel by tempo traveller"
+  ],
+  "exclusions": [
+   "Lunch and snacks",
+   "Paragliding and snow activities",
+   "Snow clothes on rent",
+   "Anything not listed as included"
+  ]
+ },
+ {
   "id": "ladakh-6n7d",
   "name": "Ladakh — Land of Passes",
   "slug": "ladakh-land-of-passes",

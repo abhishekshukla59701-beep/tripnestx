@@ -36,6 +36,7 @@
 <datalist id="airports"></datalist><datalist id="places"></datalist>
 <datalist id="cities"><option value="Delhi"><option value="Mumbai"><option value="Bengaluru"><option value="Kolkata"><option value="Chennai"><option value="Hyderabad"><option value="Pune"><option value="Ahmedabad"><option value="Jaipur"><option value="Lucknow"><option value="Kanpur"><option value="Prayagraj"><option value="Varanasi"><option value="Ayodhya"><option value="Agra"><option value="Mathura"><option value="Patna"><option value="Gaya"><option value="Ranchi"><option value="Bhopal"><option value="Indore"><option value="Ujjain"><option value="Nagpur"><option value="Raipur"><option value="Bhubaneswar"><option value="Puri"><option value="Guwahati"><option value="Shillong"><option value="Gangtok"><option value="Darjeeling"><option value="Srinagar"><option value="Jammu"><option value="Katra"><option value="Leh"><option value="Amritsar"><option value="Chandigarh"><option value="Shimla"><option value="Manali"><option value="Dharamshala"><option value="Dehradun"><option value="Haridwar"><option value="Rishikesh"><option value="Mussoorie"><option value="Nainital"><option value="Udaipur"><option value="Jodhpur"><option value="Jaisalmer"><option value="Goa"><option value="Surat"><option value="Vadodara"><option value="Rajkot"><option value="Dwarka"><option value="Somnath"><option value="Nashik"><option value="Shirdi"><option value="Mysuru"><option value="Coorg"><option value="Ooty"><option value="Kodaikanal"><option value="Madurai"><option value="Rameswaram"><option value="Kanyakumari"><option value="Kochi"><option value="Munnar"><option value="Alleppey"><option value="Thiruvananthapuram"><option value="Visakhapatnam"><option value="Tirupati"><option value="Puducherry"></datalist>
 
+<div class="wrap" id="offer"></div>
 <section id="packages"><div class="wrap">
   <h2>Pick a place to start</h2>
   <p class="lead-in">Every plan can be changed. Prices are starting estimates per person on twin sharing, without flights or trains. Your dates decide the final quote.</p>
@@ -100,6 +101,8 @@ Object.values(F).forEach(s => s.onchange = () => { shown = 9; draw(); });
 $('#more').onclick = () => { const n = shown; shown += 12; draw(); $$('#cards .card')[n]?.focus({ preventScroll: true }); };
 loadPackages().then(d => {
   all = d; draw();
+  const o = d.find(p => p.departs);
+  if (o) $('#offer').innerHTML = '<a class="offer" href="package-detail.html?id=' + encodeURIComponent(o.id) + '"><img src="' + esc(o.img) + '" alt="' + esc(o.destination) + '" width="800" height="500"><div><h2>' + esc(o.name) + '</h2><p>Leaves Delhi on <b>' + longDate(o.departs) + '</b>. ' + o.duration.nights + ' nights stay, breakfast, dinner and tempo traveller.</p><p class="op"><b>' + inr(o.startPrice) + '</b> per person</p><span class="btn">See the plan and book</span></div></a>';
   const c = {}; d.forEach(p => { if (p.state) c[p.state] = (c[p.state] || 0) + 1; });
   $('#stateList').innerHTML = Object.keys(c).sort().map(s => '<li><button type="button" data-s="' + esc(s) + '">' + esc(s) + ' <i>' + c[s] + '</i></button></li>').join('');
   $('#places').innerHTML = [...new Set(d.flatMap(p => [p.name, p.state || p.country]))].map(x => '<option value="' + esc(x) + '">').join('');
