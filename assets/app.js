@@ -355,13 +355,22 @@ function picker(input) {
 }
 
 /* ---- Visitor count: no name, no IP address, no cookie. The visit number is forgotten when the tab closes. ---- */
-function track(search, phone) {
+// Robots open pages but never touch them, so a visit counts only after the first touch, mouse move, wheel or key.
+const HUMAN = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'];
+function track(search) {
+  if (/bot|crawl|spider|slurp|inspection|lighthouse|headless|facebookexternalhit|whatsapp\/|preview/i.test(navigator.userAgent)) return;
+  let done; const path = location.pathname;
+  const go = e => { if (done || e && !e.isTrusted) return; done = 1; HUMAN.forEach(n => removeEventListener(n, go, true)); try { sessionStorage.human = 1; } catch { return; } send(path, search); };
+  let known; try { known = sessionStorage.human; } catch { return; }
+  if (known) go(); else HUMAN.forEach(n => addEventListener(n, go, { capture: true, passive: true }));
+}
+function send(path, search) {
   if (!/(^|\.)tripnestx\.com$/.test(location.hostname) || sessionStorage.tnx || location.pathname.startsWith('/admin') || navigator.webdriver) return;
   try {
     const id = sessionStorage.visit ||= crypto.randomUUID();
     sessionStorage.source ||= source();
     fetch(TNX.supabaseUrl + '/rest/v1/visits', { method: 'POST', keepalive: true, headers: { apikey: TNX.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify({ visit: id, path: location.pathname.slice(0, 200), source: sessionStorage.source, phone: matchMedia('(max-width:760px)').matches, ...(search && !/\d{6}|@/.test(search) && { search: search.toLowerCase().slice(0, 80) }) }) }).catch(() => {});
+      body: JSON.stringify({ visit: id, path: path.slice(0, 200), source: sessionStorage.source, phone: matchMedia('(max-width:760px)').matches, ...(search && !/\d{6}|@/.test(search) && { search: search.toLowerCase().slice(0, 80) }) }) }).catch(() => {});
   } catch { /* storage is off in this browser: skip the count */ }
 }
 function source() {
