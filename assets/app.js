@@ -364,15 +364,21 @@ function track(search) {
   let known; try { known = sessionStorage.human; } catch { return; }
   if (known) go(); else HUMAN.forEach(n => addEventListener(n, go, { capture: true, passive: true }));
 }
-function send(path, search) {
+async function send(path, search, button) {
   if (!/(^|\.)tripnestx\.com$/.test(location.hostname) || sessionStorage.tnx || location.pathname.startsWith('/admin') || navigator.webdriver) return;
   try {
     const id = sessionStorage.visit ||= crypto.randomUUID();
     sessionStorage.source ||= source();
+    if (!button && sessionStorage.city == null) sessionStorage.city = await fetch('/api/city', { signal: AbortSignal.timeout(1500) }).then(r => r.json()).then(r => r.city || '').catch(() => '');
+    const city = sessionStorage.city;
     fetch(TNX.supabaseUrl + '/rest/v1/visits', { method: 'POST', keepalive: true, headers: { apikey: TNX.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify({ visit: id, path: path.slice(0, 200), source: sessionStorage.source, phone: matchMedia('(max-width:760px)').matches, ...(search && !/\d{6}|@/.test(search) && { search: search.toLowerCase().slice(0, 80) }) }) }).catch(() => {});
+      body: JSON.stringify({ visit: id, path: path.slice(0, 200), source: sessionStorage.source, phone: matchMedia('(max-width:760px)').matches, ...(city && { city }), ...(button && { button }), ...(search && !/\d{6}|@/.test(search) && { search: search.toLowerCase().slice(0, 80) }) }) }).catch(() => {});
   } catch { /* storage is off in this browser: skip the count */ }
 }
+addEventListener('click', e => {
+  const a = e.isTrusted && e.target.closest?.('a[href]'), b = a && (/^https:\/\/wa\.me\//.test(a.href) ? 'whatsapp' : a.protocol === 'tel:' ? 'call' : '');
+  if (b) send(location.pathname, '', b);
+}, true);
 function source() {
   const u = new URLSearchParams(location.search).get('utm_source'), h = document.referrer && new URL(document.referrer).hostname.replace(/^www\./, '');
   const t = u || (h && !/(^|\.)tripnestx\.com$/.test(h) ? h : 'direct');
