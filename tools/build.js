@@ -47,7 +47,7 @@ places.forEach(p=>p.trips=trips.filter(t=>t.visits.includes(p)).sort((a,b)=>(b.s
 
 /* ---- shell ---- */
 const home=read(T+'home.html');
-const foot=`<footer><div class="wrap"><a class="logo" href="/">TripNest<b>X</b></a><a href="/places/">All places</a><a href="/trips/">All trips</a><a href="https://www.instagram.com/tripnestx" target="_blank" rel="noopener">Instagram</a><a data-wa="Hi TripNestX!">WhatsApp</a><a href="tel:+919696171875">+91 96961 71875</a><a href="mailto:abhishekshukla59701@gmail.com">Email</a><a href="/privacy.html">Privacy policy</a><a href="/credits.html">Photo credits</a><a href="/admin.html" rel="nofollow">Owner login</a><p>© 2026 TripNestX</p></div></footer>`;
+const foot=`<footer><div class="wrap"><a class="logo" href="/">TripNest<b>X</b></a><a href="/places/">All places</a><a href="/trips/">All trips</a><a href="https://www.instagram.com/tripnestx" target="_blank" rel="noopener">Instagram</a><a data-wa="Hi TripNestX!">WhatsApp</a><a href="tel:+919696171875">+91 96961 71875</a><a href="mailto:info@tripnestx.com">Email</a><a href="/privacy.html">Privacy policy</a><a href="/credits.html">Photo credits</a><a href="/admin.html" rel="nofollow">Owner login</a><p>© 2026 TripNestX</p></div></footer>`;
 const shell=({url,title,desc,img,body,ld,index=true,cta='#quote',script=''})=>`<!DOCTYPE html>
 <html lang="en">
 <head>
