@@ -155,12 +155,34 @@ ${near.length?`<section class="states"><div class="wrap"><h2>More places nearby<
 }
 function airport(c){const a=airports.find(x=>x[1]===c);return ({DEL:'Delhi',KUU:'Kullu Manali',IXB:'Bagdogra',PGH:'Pantnagar',DPS:'Bali',GOI:'Goa',BLR:'Bengaluru',LHR:'London',CDG:'Paris'}[c]||a[0])+' ('+c+')'}
 
+/* ---- pages for people starting from Delhi ---- */
+const delhi=require('./delhi.js');
+const delhiLinks='<div class="chips">'+delhi.map(g=>`<a class="chip" href="/${g.slug}/">${esc(g.nav)}</a>`).join('')+'</div>';
+for(const g of delhi){
+  const T=id=>{const t=trips.find(x=>x.id===id);if(!t)throw Error('no trip '+id);return t},money=x=>x.replace(/\{p:([\w-]+)\}/g,(m,id)=>inr(T(id).startPrice)),url=`/${g.slug}/`,img=T(g.cover).img;
+  const body=`
+<div class="phero"><img src="${esc(img.replace('w=800&h=500','w=1600&h=800'))}" alt="${esc(T(g.cover).destination)}" fetchpriority="high"><div class="wrap"><h1>${esc(g.h1)}</h1><p>${esc(g.sub)}</p></div></div>
+<div class="wrap pbody"><div>
+  <p class="intro">${esc(g.intro)}</p>
+  <dl class="facts">${g.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(money(v))}</dd></div>`).join('')}</dl>
+  <h2>${esc(g.tripsTitle)}</h2><div class="cards c2">${g.trips.map(id=>tripCard(T(id))).join('')}</div>
+  ${g.sections.map(([h,b])=>`<h2>${esc(h)}</h2>${money(b)}`).join('')}
+  <div class="faq"><h2>Common questions</h2>${g.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>
+  <h2>More trips from Delhi</h2><div class="chips">${delhi.filter(x=>x!==g).map(x=>`<a class="chip" href="/${x.slug}/">${esc(x.nav)}</a>`).join('')}<a class="chip" href="/trips/">All trips</a></div>
+</div>
+<aside class="side" id="quote"><h2>Get a plan and price</h2><form data-lead="package"><input type="hidden" name="Page" value="${esc(g.nav)}">${g.place?`<input type="hidden" name="Destination" value="${esc(g.place)}">`:''}${hp}<div class="grid">${g.choose?`<label class="f w4"><span>Which trip?</span><select name="Package">${g.trips.map(id=>`<option>${esc(T(id).name)}</option>`).join('')}<option>Not sure yet</option></select></label>`:''}${who}
+  <label class="f"><span>Start date</span><input name="Travel date" type="date"></label><label class="f"><span>Travellers</span>${people(2)}</label><input type="hidden" name="Pickup city" value="Delhi">
+  <button class="btn w4" type="submit">Get my quote</button></div></form>
+  <a class="btn wa" data-wa="Hi TripNestX! I want to know about: ${esc(g.nav)}.">Ask on WhatsApp</a></aside></div>`;
+  out(g.slug+'/index.html',shell({url,title:g.title,desc:g.desc,img:img.replace('w=800&h=500','w=1200&h=630'),body,ld:{'@context':'https://schema.org','@graph':[{'@type':'ItemList',name:g.h1,itemListElement:g.trips.filter(id=>!T(id).departs).map((id,i)=>({'@type':'ListItem',position:i+1,name:T(id).name,url:SITE+'/trips/'+id+'.html'}))},crumbs([['Home','/'],[g.nav,url]])]}}));
+}
+
 /* ---- lists ---- */
 const by=(a,k)=>a.reduce((o,x)=>((o[x[k]]||=[]).push(x),o),{});
 const block=o=>Object.keys(o).sort().map(s=>`<h3 id="${slug(s)}">${esc(s)}</h3><div class="tiles">${o[s].map(placeCard).join('')}</div>`).join('');
 const nI=places.filter(p=>p.india).length,nW=places.length-nI,countries=new Set(places.filter(p=>!p.india).map(p=>p.country)).size;
 out('places/index.html',shell({url:'/places/',cta:'/#book',title:`${nI} places in India and ${nW} around the world | TripNestX`,desc:`Photos, best time and what to see for ${places.length} places across India and ${countries} countries.`,body:`<div class="wrap list"><h1>All places</h1>${find('Search a place, sight or country')}<h2>India</h2>${block(by(places.filter(p=>p.india),'state'))}<h2 id="world">World</h2>${block(by(places.filter(p=>!p.india),'state'))}</div>`}));
-out('trips/index.html',shell({url:'/trips/',cta:'/#book',title:'All holiday packages with day-wise plans and prices | TripNestX',desc:`${trips.length} holiday packages in India and abroad, each with a day-wise plan, photos and a starting price.`,body:`<div class="wrap list"><h1>All trips</h1>${find('Search a trip or place')}<h2>India</h2><div class="cards">${trips.filter(t=>t.country==='India').map(tripCard).join('')}</div><h2>World</h2><div class="cards">${trips.filter(t=>t.country!=='India').map(tripCard).join('')}</div></div>`}));
+out('trips/index.html',shell({url:'/trips/',cta:'/#book',title:'All holiday packages with day-wise plans and prices | TripNestX',desc:`${trips.length} holiday packages in India and abroad, each with a day-wise plan, photos and a starting price.`,body:`<div class="wrap list"><h1>All trips</h1>${find('Search a trip or place')}<h2>Starting from Delhi</h2>${delhiLinks}<h2>India</h2><div class="cards">${trips.filter(t=>t.country==='India').map(tripCard).join('')}</div><h2>World</h2><div class="cards">${trips.filter(t=>t.country!=='India').map(tripCard).join('')}</div></div>`}));
 function find(ph,big){return `<form class="find" action="/search.html" role="search"><input name="q" type="search" autocomplete="off" required maxlength="80" placeholder="${ph}" aria-label="${ph}"><button class="btn" type="submit">Search</button></form>`}
 out('search.html',shell({url:'/search.html',index:false,cta:'#plan',title:'Search | TripNestX',desc:'Search places, trips and flights.',body:`<div class="wrap list"><h1>Search</h1>${find('Manali, Dubai, Taj Mahal, Delhi to Goa')}<p class="count" id="note" aria-live="polite"></p><div id="res"></div>
 <section class="planit" id="plan"><div class="sheet"><h2 id="ph">Want us to plan it?</h2><form data-lead="package">${hp}<div class="grid"><label class="f w4"><span>Where to?</span><input name="Destination" data-pick="all" required maxlength="80"></label>${who}<label class="f"><span>Start date</span><input name="Travel date" type="date"></label><label class="f"><span>Travellers</span>${people(2)}</label><button class="btn w4" type="submit">Get my quote</button></div></form></div></section></div>`,script:'<script>searchPage();</script>\n'}));
@@ -170,7 +192,7 @@ out('404.html',shell({url:'/404.html',index:false,cta:'/#book',title:'Page not f
 const pick=l=>l.split('|').map(n=>{const p=places.find(x=>x.name===n);if(!p)throw Error('no place '+n);return p});
 const hi=pick('Srinagar|Manali|Goa|Jaipur|Varanasi|Munnar|Leh|Udaipur|Darjeeling|Havelock Island|Rishikesh|Amritsar'),hw=pick('Dubai|Bali|Singapore|Paris|Phuket|Tokyo|Interlaken|London|Istanbul|Rome|New York City|Sydney');
 [...hi,...hw].forEach(p=>p.photo&&allUsed.set(p.photo.file,[p.name,p.photo]));
-const fill={FIND:find('Manali, Dubai, Taj Mahal, Delhi to Goa'),INDIA:hi.map(placeCard).join(''),WORLD:hw.map(placeCard).join(''),NI:nI,NW:nW,NC:countries,NT:trips.filter(t=>t.country==='India'&&!t.departs).length,FOOT:foot};
+const fill={DELHI:delhiLinks,FIND:find('Manali, Dubai, Taj Mahal, Delhi to Goa'),INDIA:hi.map(placeCard).join(''),WORLD:hw.map(placeCard).join(''),NI:nI,NW:nW,NC:countries,NT:trips.filter(t=>t.country==='India'&&!t.departs).length,FOOT:foot};
 let h=home.replace(/\{\{(\w+)\}\}/g,(m,k)=>{if(!(k in fill))throw Error(m);return fill[k]});out('index.html',h);
 out('package-detail.html',shell({url:'/trips/',index:false,cta:'/#book',title:'Trip details | TripNestX',desc:'This page has moved.',body:'<div class="wrap doc"><h1>Opening your trip</h1><p><a href="/trips/">See all trips</a></p></div>',script:`<script>const i=new URLSearchParams(location.search).get('id');location.replace(/^[a-z0-9-]+$/.test(i||'')?'/trips/'+i+'.html':'/trips/');</script>\n`}));
 for(const f of ['privacy.html','admin.html']){let s=read(R+f).replace(/<footer>.*<\/footer>/s,()=>foot).replace(/(href|src)="(assets|index|privacy)/g,'$1="/$2').replace(/\/index\.html/g,'/');out(f,s)}
@@ -179,7 +201,7 @@ for(const f of ['privacy.html','admin.html']){let s=read(R+f).replace(/<footer>.
 out('data/search.json',JSON.stringify({
   places:places.map(p=>({s:p.slug,n:p.name,st:p.state,a:p.airport,i:p.photo?size(p.photo,500):'',w:p.sights.map(s=>s.label),k:[p.title,p.india?'India':'',ALSO[p.name]||'',cont[p.country]||'',p.group,p.about,...p.sights.map(s=>s.title)].filter(Boolean).join(' ')})),
   trips:trips.map(t=>({id:t.id,name:t.name,destination:t.destination,country:t.country,state:t.state,region:t.region,tags:t.tags,duration:t.duration,startPrice:t.startPrice,departs:t.departs,img:t.img,v:t.visits.map(p=>p.slug),k:t.highlights.join(' ')}))}));
-out('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/','/places/','/trips/',...trips.filter(t=>!t.departs).map(t=>`/trips/${t.id}.html`),...places.map(p=>`/places/${p.slug}.html`)].map(u=>`<url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+out('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/','/places/','/trips/',...delhi.map(g=>`/${g.slug}/`),...trips.filter(t=>!t.departs).map(t=>`/trips/${t.id}.html`),...places.map(p=>`/places/${p.slug}.html`)].map(u=>`<url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 out('robots.txt',`User-agent: *\nDisallow: /admin.html\n\nSitemap: ${SITE}/sitemap.xml\n`);
 out('credits.html',shell({url:'/credits.html',index:false,cta:'/#book',title:'Photo credits | TripNestX',desc:'Who took the photos on this site.',body:`<div class="wrap doc"><h1>Photo credits</h1><p>Trip cover photos come from Unsplash. Photos of places and sights come from Wikimedia Commons, shown resized and cropped, under the licences below. City names come from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) and airports from OurAirports.</p><ul class="credlist">${[...allUsed.values()].sort((a,b)=>a[0].localeCompare(b[0])).map(cred).join('')}</ul></div>`}));
 const wp=places.filter(p=>!p.photo).map(p=>p.name);
