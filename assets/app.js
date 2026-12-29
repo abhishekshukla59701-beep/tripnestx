@@ -99,23 +99,26 @@ function showOpened(form, site, url) {
 
 /* ---- Live flight search and form checks ---- */
 const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
-const ALIAS = { bangalore: 'bengaluru', mysore: 'mysuru', allahabad: 'prayagraj', pondicherry: 'puducherry', vizag: 'visakhapatnam', trivandrum: 'thiruvananthapuram', cochin: 'kochi', banaras: 'varanasi', kashi: 'varanasi', bombay: 'mumbai', calcutta: 'kolkata', madras: 'chennai', 'new delhi': 'delhi', alappuzha: 'alleppey', baroda: 'vadodara', gurgaon: 'gurugram', dharamsala: 'dharamshala' };
+const ALIAS = { bangalore: 'bengaluru', mysore: 'mysuru', allahabad: 'prayagraj', pondicherry: 'puducherry', vizag: 'visakhapatnam', trivandrum: 'thiruvananthapuram', cochin: 'kochi', banaras: 'varanasi', kashi: 'varanasi', bombay: 'mumbai', calcutta: 'kolkata', madras: 'chennai', 'new delhi': 'delhi', alappuzha: 'alleppey', baroda: 'vadodara', gurgaon: 'gurugram', dharamsala: 'dharamshala', poona: 'pune', simla: 'shimla', benares: 'varanasi', cawnpore: 'kanpur', hubli: 'hubballi', mangalore: 'mangaluru', belgaum: 'belagavi', trichy: 'tiruchirappalli', tuticorin: 'thoothukudi', waltair: 'visakhapatnam', saigon: 'ho chi minh city', bombai: 'mumbai', dilli: 'delhi', lukhnow: 'lucknow', singapur: 'singapore' };
 const city = v => ALIAS[norm(v)] || norm(v);
 // "Delhi (DEL)", "del", "Delhi" and "Goa" all find their code.
 function findCode(list, v) {
   const t = v.trim(), m = t.match(/\(([A-Z]{1,5})\)$/);
   if (m) return m[1];
   const code = x => x.slice(x.lastIndexOf('(') + 1, -1), c = city(t);
-  const hit = list.find(x => code(x) === t.toUpperCase()) || (c.length > 2 && list.find(x => x.toLowerCase().startsWith(c)));
-  return hit ? code(hit) : '';
+  // the name first: "Goa" is a city here, but GOA is also the code of Genoa
+  const hit = list.find(x => (plain(x) + ' ').startsWith(plain(c) + ' ')) || list.find(x => code(x) === t.toUpperCase());
+  if (hit || nearCode(t)) return hit ? code(hit) : nearCode(t);
+  const loose = c.length > 2 && list.find(x => x.toLowerCase().startsWith(c));
+  return loose ? code(loose) : '';
 }
 const SAME = { error: 'From and To are the same place.' };
 const SEARCH = {
   // /flights/DEL1501BOM20012 = DEL to BOM, 15 Jan to 20 Jan, 2 people
   flight: { site: 'Flight search', url: f => {
     const a = findCode(AIRPORTS, f.From.value), b = findCode(AIRPORTS, f.To.value), dm = s => s.slice(8, 10) + s.slice(5, 7);
-    if (!a || !b) return { error: 'Choose both cities from the list.' };
-    if (a === b) return SAME;
+    if (!a || !b) return { error: !a ? 'We could not find the From city. Pick one from the list.' : 'We could not find the To city. Pick one from the list.' };
+    if (a === b) return city(f.From.value) === city(f.To.value) ? SAME : { error: 'Both places use the same airport. Try a train, bus or cab.' };
     if (f.Return.value && f.Return.value < f.Depart.value) return { error: 'The return date is before the departure date.' };
     return `https://booking.tripnestx.com/flights/${a}${dm(f.Depart.value)}${b}${f.Return.value ? dm(f.Return.value) : ''}${f.Travellers.value}`;
   } }
@@ -129,6 +132,7 @@ const CHECK = {
 };
 const AIRPORTS = 'Delhi (DEL)|Mumbai (BOM)|Bengaluru (BLR)|Hyderabad (HYD)|Chennai (MAA)|Kolkata (CCU)|Ahmedabad (AMD)|Pune (PNQ)|Goa Dabolim (GOI)|Goa Mopa (GOX)|Kochi (COK)|Thiruvananthapuram (TRV)|Kozhikode (CCJ)|Jaipur (JAI)|Udaipur (UDR)|Jodhpur (JDH)|Jaisalmer (JSA)|Lucknow (LKO)|Varanasi (VNS)|Ayodhya (AYJ)|Prayagraj (IXD)|Kanpur (KNU)|Gorakhpur (GOP)|Patna (PAT)|Gaya (GAY)|Ranchi (IXR)|Deoghar (DGH)|Bhubaneswar (BBI)|Raipur (RPR)|Bhopal (BHO)|Indore (IDR)|Jabalpur (JLR)|Khajuraho (HJR)|Nagpur (NAG)|Nashik (ISK)|Shirdi (SAG)|Aurangabad (IXU)|Surat (STV)|Vadodara (BDQ)|Rajkot (HSR)|Bhuj (BHJ)|Srinagar (SXR)|Jammu (IXJ)|Leh (IXL)|Amritsar (ATQ)|Chandigarh (IXC)|Dharamshala (DHM)|Kullu Manali (KUU)|Dehradun (DED)|Guwahati (GAU)|Bagdogra (IXB)|Shillong (SHL)|Dimapur (DMU)|Imphal (IMF)|Agartala (IXA)|Aizawl (AJL)|Port Blair (IXZ)|Agatti (AGX)|Visakhapatnam (VTZ)|Vijayawada (VGA)|Tirupati (TIR)|Madurai (IXM)|Coimbatore (CJB)|Tiruchirappalli (TRZ)|Mangaluru (IXE)|Hubballi (HBX)|Dubai (DXB)|Abu Dhabi (AUH)|Bangkok (BKK)|Phuket (HKT)|Singapore (SIN)|Kuala Lumpur (KUL)|Bali (DPS)|Male (MLE)|Colombo (CMB)|Kathmandu (KTM)|Paro (PBH)|Hanoi (HAN)|Ho Chi Minh City (SGN)|London (LHR)|Paris (CDG)|Zurich (ZRH)|Istanbul (IST)|Baku (GYD)|Athens (ATH)|Cairo (CAI)|Mauritius (MRU)|Tokyo (NRT)|Sydney (SYD)|Melbourne (MEL)|New York (JFK)|Toronto (YYZ)'.split('|');
 
+const MAIN = AIRPORTS.length; // the airports people here use most
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const getJson = u => fetch(u).then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
 let siteData;
@@ -263,6 +267,93 @@ function suggest(form) {
   document.addEventListener('click', e => { if (!form.contains(e.target)) list.hidden = true; });
 }
 
+/* ---- Place dropdown for every booking form: <input data-pick="air | india | all"> ---- */
+const POPULAR = {
+  air: ['DEL', 'BOM', 'BLR', 'CCU', 'MAA', 'HYD', 'GOI', 'PNQ', 'AMD', 'JAI', 'LKO', 'PAT', 'SXR', 'VNS', 'DXB', 'BKK', 'SIN', 'DPS', 'KTM', 'LHR'],
+  india: 'Delhi|Mumbai|Bengaluru|Kolkata|Chennai|Hyderabad|Pune|Ahmedabad|Jaipur|Lucknow|Kanpur|Patna|Varanasi|Prayagraj|Agra|Bhopal|Indore|Chandigarh|Dehradun|Haridwar|Amritsar|Guwahati|Ranchi|Bhubaneswar'.split('|'),
+  all: 'Goa|Manali|Srinagar|Shimla|Jaipur|Udaipur|Rishikesh|Varanasi|Leh|Munnar|Darjeeling|Ooty|Dubai|Bali|Singapore|Bangkok|Paris|London'.split('|')
+};
+const picks = {}; // rows: { v value typed into the box, a main line, b second line, c short code, n name to match, x other words to match }
+let citiesIn, citiesWorld;
+const getIn = () => citiesIn ||= getJson('/data/cities-in.json').catch(e => { citiesIn = null; throw e; });
+const getWorld = () => citiesWorld ||= getJson('/data/cities-world.json').catch(e => { citiesWorld = null; throw e; });
+const near = {}; // place name -> airport code
+const nearCode = v => near[plain(v)] || near[city(v)] || '';
+const placeName = (n, r) => !r || plain(n) === plain(r) ? n : n + ', ' + r;
+function loadPicks(kind) {
+  return picks[kind] ||= (async () => {
+    const [d, ind, wor, air] = await Promise.all([loadData(), getIn(), kind === 'india' ? [] : getWorld(), kind === 'air' ? getJson('/data/airports.json') : [], kind === 'air' && loadAirports()]);
+    const seen = new Set(), rows = [], abroad = new Set(d.places.filter(p => !/\bIndia\b/.test(p.k)).map(p => p.s));
+    const add = r => { const k = r.c ? r.c : plain(r.v); if (!seen.has(k)) { seen.add(k); r.n = plain(r.n); r.x = plain(r.x || '') + ' ' + (r.h || ''); rows.push(r); } };
+    if (kind === 'air') {
+      const info = Object.fromEntries(air.map(x => [x[1], x])), label = {};
+      AIRPORTS.forEach((x, k) => { const c = x.slice(-4, -1), i = info[c], a = x.slice(0, -6).split(',')[0].split(' - ')[0]; label[c] = a + ' (' + c + ')'; add({ v: x, a, b: i ? i[3] + ', ' + i[2] : '', c, top: k < MAIN, n: a, x: c + ' ' + (i ? i[0] + ' ' + i[3] + ' ' + i[2] : '') }); });
+      const own = new Set(rows.filter(r => r.top || !/, India$/.test(r.b)).map(r => r.n)), full = {}; rows.forEach(r => full[r.c] = r.v);
+      const town = (n, r, c, h) => { if (!full[c]) return; near[plain(n)] ||= c; near[plain(placeName(n, r))] ||= c; if (!own.has(plain(n))) { const k = plain(placeName(n, r)); if (!seen.has(k)) { seen.add(k); rows.push({ v: full[c], a: placeName(n, r), b: 'Use ' + label[c] + ' airport', n: plain(n), x: ' ' + (h || '') }); } } };
+      d.places.forEach(p => p.n.split(' & ').forEach(n => town(n, p.st, p.a)));
+      ind.forEach(([n, r, c, h]) => { if (own.has(plain(n)) && h) { const o = rows.find(x => x.n === plain(n)); if (o) o.x += ' ' + h; } town(n, r, c, h); });
+      wor.forEach(([n, r, c]) => town(n, r, c));
+    } else {
+      const spots = d.places.filter(p => kind === 'all' || !abroad.has(p.s)), hindi = {};
+      ind.forEach(([n, r, , h]) => { if (h) hindi[plain(placeName(n, r))] = h; });
+      spots.forEach(p => p.n.split(' & ').forEach(n => add({ v: placeName(n, p.st), a: n, b: p.st, n, x: p.st, h: hindi[plain(placeName(n, p.st))] })));
+      if (kind === 'all') new Set(d.places.map(p => p.st)).forEach(s => add({ v: s, a: s, b: 'Whole state or country', n: s }));
+      ind.forEach(([n, r, , h]) => add({ v: placeName(n, r), a: n, b: r, n, h }));
+      if (kind === 'all') wor.forEach(([n, r]) => add({ v: placeName(n, r), a: n, b: r, n }));
+      spots.forEach(p => p.w.forEach(w => add({ v: placeName(w, p.n), a: w, b: p.n, n: w })));
+    }
+    return rows;
+  })().catch(e => { picks[kind] = null; throw e; });
+}
+function pickMatches(rows, kind, text) {
+  const hindi = /[\u0900-\u097f]/.test(text), typed = hindi ? text.trim() : plain(text);
+  if (!typed) return POPULAR[kind].map(p => rows.find(r => kind === 'air' ? r.c === p : r.n === plain(p))).filter(Boolean);
+  const qs = hindi ? [typed, plain(latin(text))].filter(Boolean) : [...new Set([typed, ALIAS[typed]].filter(Boolean))], out = [[], [], [], [], []];
+  for (const r of rows) {
+    let g = 9;
+    for (const q of qs) g = Math.min(g, r.c && r.c.toLowerCase() === q ? (r.top ? 0 : 2) : r.n === q ? 0 : r.n.startsWith(q) ? 1 : (' ' + r.n).includes(' ' + q) ? 2 : (' ' + r.x).includes(' ' + q) ? 3 : 9);
+    if (g < 9) out[g].push(r);
+  }
+  let hits = out.flat();
+  if (!hits.length && typed.length > 3 && !hindi) { // small spelling mistakes
+    const max = typed.length > 6 ? 2 : 1;
+    hits = rows.map(r => [distance(typed, r.n, max) + (r.n[0] === typed[0] ? 0 : .5), r]).filter(x => x[0] <= max).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  }
+  return hits.slice(0, 40);
+}
+function picker(input) {
+  const kind = input.dataset.pick, box = document.createElement('div'), label = input.closest('label'), id = 'pop' + $$('.pop').length; let on = -1, run = 0, rows = [];
+  box.className = 'pop'; box.id = id; box.hidden = true; box.setAttribute('role', 'listbox'); label.append(box);
+  const name = $('span', label).textContent; box.setAttribute('aria-label', name);
+  for (const [k, v] of Object.entries({ role: 'combobox', 'aria-label': name, 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': id, autocomplete: 'off', autocorrect: 'off', spellcheck: 'false' })) input.setAttribute(k, v);
+  const close = () => { box.hidden = true; on = -1; run++; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); };
+  const mark = i => { on = i; $$('[role=option]', box).forEach((o, k) => { o.setAttribute('aria-selected', k === i); if (k === i) { o.scrollIntoView({ block: 'nearest' }); input.setAttribute('aria-activedescendant', o.id); } }); };
+  const choose = i => { if (!rows[i]) return; input.value = rows[i].v; close(); input.dispatchEvent(new Event('change', { bubbles: true })); };
+  const show = async all => {
+    const me = ++run; box.hidden = false; input.setAttribute('aria-expanded', 'true');
+    if (!box.innerHTML) box.innerHTML = '<p>Loading places…</p>';
+    try {
+      const list = await loadPicks(kind); if (me !== run) return;
+      rows = pickMatches(list, kind, all ? '' : input.value); on = -1; input.removeAttribute('aria-activedescendant');
+      box.innerHTML = rows.map((r, i) => `<div role="option" id="${id}-${i}" aria-selected="false" data-i="${i}"><span><b>${esc(r.a)}</b><small>${esc(r.b)}</small></span>${r.c ? '<i>' + r.c + '</i>' : ''}</div>`).join('') || (kind === 'air' ? '<p>No airport found. Check the spelling.</p>' : '<p>Not in our list. Type the full name and we will still find it for you.</p>');
+      box.scrollTop = 0;
+    } catch { if (me === run) box.innerHTML = '<p>The list could not load. You can still type the place.</p>'; }
+  };
+  const open = () => { if (!box.hidden) return; input.select(); show(!!input.value); if (innerWidth < 760) input.scrollIntoView({ block: 'start' }); };
+  input.addEventListener('focus', open); input.addEventListener('click', open);
+  input.addEventListener('input', () => show());
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (box.hidden) return show(); if (rows.length) mark((on + (e.key === 'ArrowDown' ? 1 : on < 0 ? rows.length : -1) + rows.length) % rows.length); }
+    else if (e.key === 'Enter' && !box.hidden && on >= 0) { e.preventDefault(); choose(on); }
+    else if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); close(); }
+    else if (e.key === 'Tab') close();
+  });
+  box.addEventListener('mousedown', e => e.preventDefault()); // keep the cursor in the box
+  box.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); const o = e.target.closest('[data-i]'); if (o) choose(+o.dataset.i); });
+  document.addEventListener('pointerdown', e => { if (!label.contains(e.target)) close(); });
+  document.addEventListener('focusin', e => { if (!label.contains(e.target)) close(); });
+}
+
 /* ---- Visitor count: no name, no IP address, no cookie. The visit number is forgotten when the tab closes. ---- */
 function track(search, phone) {
   if (!/(^|\.)tripnestx\.com$/.test(location.hostname) || sessionStorage.tnx || location.pathname.startsWith('/admin') || navigator.webdriver) return;
@@ -282,6 +373,7 @@ function source() {
 document.addEventListener('DOMContentLoaded', () => {
   track();
   $$('.find').forEach(suggest);
+  $$('[data-pick]').forEach(picker);
   $$('[data-departs]').forEach(x => { if (x.dataset.departs < today()) x.remove(); });
   $$('[data-until]').forEach(x => { if (x.dataset.until < today()) x.innerHTML = '<h2>This trip has left</h2><p>Message us for the next group date.</p><a class="btn wa" data-wa="Hi TripNestX! When is the next group trip?">WhatsApp us</a>'; });
   $$('input[type=date]').forEach(i => i.min = today());

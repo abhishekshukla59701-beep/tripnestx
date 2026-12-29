@@ -117,7 +117,7 @@ for(const t of trips){
   <div class="grid">${who}
     ${dep?`<div class="f"><span>Leaves Delhi</span><b class="fix">${longDate(dep)}</b><input type="hidden" name="Travel date" value="${dep}"></div>`:'<label class="f"><span>Start date</span><input name="Travel date" type="date"></label>'}
     <label class="f"><span>Travellers</span>${people(2)}</label>
-    ${dep?'':'<label class="f w4"><span>Pickup city</span><input name="Pickup city" maxlength="80"></label>'}
+    ${dep?'':'<label class="f w4"><span>Pickup city</span><input name="Pickup city" data-pick="india" maxlength="80"></label>'}
     <button class="btn w4" type="submit">${dep?'Request my seat':'Get my quote'}</button>${dep?'<p class="hint w4">We will call you to confirm your seat, the pickup point and the time. Pay nothing until then.</p>':''}
   </div></form></aside></div>
 <section class="states"><div class="wrap"><h2>You may also like</h2><div class="cards" style="margin-top:28px">${near.map(tripCard).join('')}</div></div></section>`;
@@ -145,7 +145,7 @@ for(const p of places){
 </div>
 <aside class="side" id="quote"><h2>Plan a trip to ${esc(p.name)}</h2><form data-lead="package"><input type="hidden" name="Destination" value="${esc(p.name)}">${hp}<div class="grid">${who}
   <label class="f"><span>Start date</span><input name="Travel date" type="date"></label><label class="f"><span>Travellers</span>${people(2)}</label>
-  <label class="f w4"><span>Pickup city</span><input name="Pickup city" maxlength="80"></label>
+  <label class="f w4"><span>Pickup city</span><input name="Pickup city" data-pick="india" maxlength="80"></label>
   <button class="btn w4" type="submit">Get my quote</button></div></form>
   <a class="btn line" href="/?to=${p.airport}#book">Search flights</a></aside></div>
 ${near.length?`<section class="states"><div class="wrap"><h2>More places nearby</h2><div class="tiles">${near.map(placeCard).join('')}</div></div></section>`:''}`.replace('More places nearby',p.india?'More places in this part of India':'More in '+esc(p.state));
@@ -162,7 +162,7 @@ out('places/index.html',shell({url:'/places/',cta:'/#book',title:`${nI} places i
 out('trips/index.html',shell({url:'/trips/',cta:'/#book',title:'All holiday packages with day-wise plans and prices | TripNestX',desc:`${trips.length} holiday packages in India and abroad, each with a day-wise plan, photos and a starting price.`,body:`<div class="wrap list"><h1>All trips</h1>${find('Search a trip or place')}<h2>India</h2><div class="cards">${trips.filter(t=>t.country==='India').map(tripCard).join('')}</div><h2>World</h2><div class="cards">${trips.filter(t=>t.country!=='India').map(tripCard).join('')}</div></div>`}));
 function find(ph,big){return `<form class="find" action="/search.html" role="search"><input name="q" type="search" autocomplete="off" required maxlength="80" placeholder="${ph}" aria-label="${ph}"><button class="btn" type="submit">Search</button></form>`}
 out('search.html',shell({url:'/search.html',index:false,cta:'#plan',title:'Search | TripNestX',desc:'Search places, trips and flights.',body:`<div class="wrap list"><h1>Search</h1>${find('Manali, Dubai, Taj Mahal, Delhi to Goa')}<p class="count" id="note" aria-live="polite"></p><div id="res"></div>
-<section class="planit" id="plan"><div class="sheet"><h2 id="ph">Want us to plan it?</h2><form data-lead="package">${hp}<div class="grid"><label class="f w4"><span>Where to?</span><input name="Destination" required maxlength="80"></label>${who}<label class="f"><span>Start date</span><input name="Travel date" type="date"></label><label class="f"><span>Travellers</span>${people(2)}</label><button class="btn w4" type="submit">Get my quote</button></div></form></div></section></div>`,script:'<script>searchPage();</script>\n'}));
+<section class="planit" id="plan"><div class="sheet"><h2 id="ph">Want us to plan it?</h2><form data-lead="package">${hp}<div class="grid"><label class="f w4"><span>Where to?</span><input name="Destination" data-pick="all" required maxlength="80"></label>${who}<label class="f"><span>Start date</span><input name="Travel date" type="date"></label><label class="f"><span>Travellers</span>${people(2)}</label><button class="btn w4" type="submit">Get my quote</button></div></form></div></section></div>`,script:'<script>searchPage();</script>\n'}));
 out('404.html',shell({url:'/404.html',index:false,cta:'/#book',title:'Page not found | TripNestX',desc:'This page is not here.',body:`<div class="wrap list"><h1>This page is not here</h1><p>It may have moved. Search for the place or trip you wanted.</p>${find('Search a place or trip')}</div>`}));
 
 /* ---- homepage ---- */
@@ -180,7 +180,7 @@ out('data/search.json',JSON.stringify({
   trips:trips.map(t=>({id:t.id,name:t.name,destination:t.destination,country:t.country,state:t.state,region:t.region,tags:t.tags,duration:t.duration,startPrice:t.startPrice,departs:t.departs,img:t.img,v:t.visits.map(p=>p.slug),k:t.highlights.join(' ')}))}));
 out('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/','/places/','/trips/',...trips.filter(t=>!t.departs).map(t=>`/trips/${t.id}.html`),...places.map(p=>`/places/${p.slug}.html`)].map(u=>`<url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 out('robots.txt',`User-agent: *\nDisallow: /admin.html\n\nSitemap: ${SITE}/sitemap.xml\n`);
-out('credits.html',shell({url:'/credits.html',index:false,cta:'/#book',title:'Photo credits | TripNestX',desc:'Who took the photos on this site.',body:`<div class="wrap doc"><h1>Photo credits</h1><p>Trip cover photos come from Unsplash. Photos of places and sights come from Wikimedia Commons, shown resized and cropped, under the licences below.</p><ul class="credlist">${[...allUsed.values()].sort((a,b)=>a[0].localeCompare(b[0])).map(cred).join('')}</ul></div>`}));
+out('credits.html',shell({url:'/credits.html',index:false,cta:'/#book',title:'Photo credits | TripNestX',desc:'Who took the photos on this site.',body:`<div class="wrap doc"><h1>Photo credits</h1><p>Trip cover photos come from Unsplash. Photos of places and sights come from Wikimedia Commons, shown resized and cropped, under the licences below. City names come from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) and airports from OurAirports.</p><ul class="credlist">${[...allUsed.values()].sort((a,b)=>a[0].localeCompare(b[0])).map(cred).join('')}</ul></div>`}));
 const wp=places.filter(p=>!p.photo).map(p=>p.name);
 console.log(places.length,'places,',trips.length,'trips,',allUsed.size,'photos. No photo:',wp.join(', ')||'none','| thin places:',places.filter(p=>p.sights.filter(s=>s.photo).length<2).map(p=>p.name).join(', '));
 console.log('days without photo',trips.flatMap(t=>t.itinerary).filter(d=>!d.pics.length).length,'of',trips.flatMap(t=>t.itinerary).length,'| trips without places:',trips.filter(t=>!t.visits.length).map(t=>t.id).join(', '));
