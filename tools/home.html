@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripNestX: holiday packages in India and abroad, flights and hotels</title>
+<meta name="description" content="Search {{NI}} places in India and {{NW}} around the world. {{NT}} India holiday packages with day-wise plans and photos, live flight fares, hotels, buses and cabs.">
+<link rel="canonical" href="https://www.tripnestx.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TripNestX"><meta property="og:title" content="TripNestX: holidays in India and abroad"><meta property="og:description" content="Search a place, see photos and a day-wise plan, and get your price."><meta property="og:url" content="https://www.tripnestx.com/"><meta property="og:image" content="https://images.unsplash.com/photo-1653844573020-71f77a0ccb8c?w=1200&h=630&fit=crop"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"TripNestX","url":"https://www.tripnestx.com/"},{"@type":"TravelAgency","name":"TripNestX","url":"https://www.tripnestx.com/","telephone":"+919696171875","sameAs":["https://www.instagram.com/tripnestx"]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/">TripNest<b>X</b></a>
+  <button class="menu" type="button" aria-expanded="false">Menu</button>
+  <nav aria-label="Main"><a href="/places/">Places</a><a href="#packages">Trips</a><a href="#book">Flights and hotels</a><a href="#plan">Plan my trip</a></nav>
+  <a class="btn wa" data-wa="Hi TripNestX! I want to plan a trip.">WhatsApp us</a>
+</div></header>
+<main>
+<div class="hero"><img src="https://images.unsplash.com/photo-1653844573020-71f77a0ccb8c?w=1800&h=1000&fit=crop&q=75" alt="Key Monastery in Spiti Valley" fetchpriority="high"><div class="wrap">
+  <h1>Where do you want to go?</h1>
+  <p>Search any place, sight or route. See the photos and the plan, then ask for your price.</p>
+  {{FIND}}
+</div></div>
+<div class="wrap"><div class="desk" id="book">
+<div class="tabs" role="tablist" aria-label="What do you need?"><button type="button" role="tab" id="t-holiday" aria-controls="p-holiday" aria-selected="true">Holidays</button><button type="button" role="tab" id="t-flight" aria-controls="p-flight" aria-selected="false" tabindex="-1">Flights</button><button type="button" role="tab" id="t-hotel" aria-controls="p-hotel" aria-selected="false" tabindex="-1">Hotels</button><button type="button" role="tab" id="t-train" aria-controls="p-train" aria-selected="false" tabindex="-1">Trains</button><button type="button" role="tab" id="t-bus" aria-controls="p-bus" aria-selected="false" tabindex="-1">Buses</button><button type="button" role="tab" id="t-cab" aria-controls="p-cab" aria-selected="false" tabindex="-1">Cabs</button></div>
+<div class="panel" role="tabpanel" id="p-holiday" aria-labelledby="t-holiday"><form data-lead="package"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="grid"><label class="f w2"><span>Where to?</span><input name="Destination" list="places" required placeholder="Kashmir, Goa, Char Dham"></label><label class="f "><span>Start date</span><input name="Travel date" type="date"></label><label class="f "><span>Travellers</span><select name="Travellers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option></select></label><label class="f "><span>Budget per person</span><select name="Budget per person"><option value="">Not sure yet</option><option>Under ₹10,000</option><option>₹10,000 to ₹20,000</option><option>₹20,000 to ₹35,000</option><option>₹35,000 to ₹60,000</option><option>Above ₹60,000</option></select></label><label class="f "><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required></label><label class="f "><span>Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required></label><button class="btn" type="submit">Get my quote</button><p class="hint w4">We use your number only to plan this trip with you.</p></div></form></div>
+<div class="panel" role="tabpanel" id="p-flight" aria-labelledby="t-flight" hidden><form data-lead="flight"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="grid"><label class="f "><span>From</span><input name="From" list="airports" required placeholder="Delhi"></label><label class="f "><span>To</span><input name="To" list="airports" required placeholder="Mumbai"></label><label class="f "><span>Depart</span><input name="Depart" type="date" required></label><label class="f "><span>Return (optional)</span><input name="Return" type="date"></label><label class="f "><span>Travellers</span><select name="Travellers"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label class="f "><span>Your name (optional)</span><input name="name" autocomplete="name" maxlength="100"></label><label class="f "><span>Phone (optional)</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210"></label><button class="btn" type="submit">See live fares</button><p class="hint w4">Fares open on our booking page and you pay the airline or travel site there. Add your number only if you want our help.</p></div></form></div>
+<div class="panel" role="tabpanel" id="p-hotel" aria-labelledby="t-hotel" hidden><form data-lead="hotel"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="grid"><label class="f w2"><span>City or area</span><input name="City" list="cities" required></label><label class="f "><span>Check-in</span><input name="Check-in" type="date" required></label><label class="f "><span>Check-out</span><input name="Check-out" type="date" required></label><label class="f "><span>Guests</span><select name="Guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option></select></label><label class="f "><span>Rooms</span><select name="Rooms"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label class="f "><span>Budget per night</span><input name="Budget per night" maxlength="40" placeholder="₹2,500"></label><label class="f "><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required></label><label class="f "><span>Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required></label><button class="btn" type="submit">Get my hotel price</button><p class="hint w4">We check hotels for your dates and send you options with prices. You decide before paying anything.</p></div></form></div>
+<div class="panel" role="tabpanel" id="p-train" aria-labelledby="t-train" hidden><form data-lead="train"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="grid"><label class="f "><span>From</span><input name="From" list="cities" required></label><label class="f "><span>To</span><input name="To" list="cities" required></label><label class="f "><span>Date</span><input name="Date" type="date" required></label><label class="f "><span>Travellers</span><select name="Travellers"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="f "><span>Class</span><select name="Class"><option>Any</option><option>Sleeper</option><option>3AC</option><option>2AC</option><option>1AC</option><option>Chair car</option></select></label><label class="f "><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required></label><label class="f "><span>Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required></label><button class="btn" type="submit">Get train options</button><p class="hint w4">We check trains for your date and reply with timings and options.</p></div></form></div>
+<div class="panel" role="tabpanel" id="p-bus" aria-labelledby="t-bus" hidden><form data-lead="bus"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="grid"><label class="f "><span>From</span><input name="From" list="cities" required></label><label class="f "><span>To</span><input name="To" list="cities" required></label><label class="f "><span>Date</span><input name="Date" type="date" required></label><label class="f "><span>Travellers</span><select name="Travellers"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option></select></label><label class="f "><span>Bus type</span><select name="Bus type"><option>Any</option><option>AC sleeper</option><option>AC seater</option><option>Non-AC</option><option>Full bus for a group</option></select></label><label class="f "><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required></label><label class="f "><span>Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required></label><button class="btn" type="submit">Get my bus price</button><p class="hint w4">We check buses for your date and reply with timings and prices.</p></div></form></div>
+<div class="panel" role="tabpanel" id="p-cab" aria-labelledby="t-cab" hidden><form data-lead="cab"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="grid"><label class="f "><span>Pickup</span><input name="Pickup" list="cities" required></label><label class="f "><span>Drop</span><input name="Drop" list="cities" required></label><label class="f "><span>Date</span><input name="Date" type="date" required></label><label class="f "><span>Trip type</span><select name="Trip type"><option>One way</option><option>Round trip</option><option>Local sightseeing</option><option>Airport transfer</option></select></label><label class="f "><span>Car</span><select name="Car"><option>Any</option><option>Hatchback</option><option>Sedan</option><option>SUV</option><option>Tempo Traveller</option></select></label><label class="f "><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required></label><label class="f "><span>Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required></label><button class="btn" type="submit">Get my cab price</button><p class="hint w4">We reply with the car and the price.</p></div></form></div>
+</div></div>
+<datalist id="airports"></datalist><datalist id="places"></datalist>
+<datalist id="cities"><option value="Delhi"><option value="Mumbai"><option value="Bengaluru"><option value="Kolkata"><option value="Chennai"><option value="Hyderabad"><option value="Pune"><option value="Ahmedabad"><option value="Jaipur"><option value="Lucknow"><option value="Kanpur"><option value="Prayagraj"><option value="Varanasi"><option value="Ayodhya"><option value="Agra"><option value="Mathura"><option value="Patna"><option value="Gaya"><option value="Ranchi"><option value="Bhopal"><option value="Indore"><option value="Ujjain"><option value="Nagpur"><option value="Raipur"><option value="Bhubaneswar"><option value="Puri"><option value="Guwahati"><option value="Shillong"><option value="Gangtok"><option value="Darjeeling"><option value="Srinagar"><option value="Jammu"><option value="Katra"><option value="Leh"><option value="Amritsar"><option value="Chandigarh"><option value="Shimla"><option value="Manali"><option value="Dharamshala"><option value="Dehradun"><option value="Haridwar"><option value="Rishikesh"><option value="Mussoorie"><option value="Nainital"><option value="Udaipur"><option value="Jodhpur"><option value="Jaisalmer"><option value="Goa"><option value="Surat"><option value="Vadodara"><option value="Rajkot"><option value="Dwarka"><option value="Somnath"><option value="Nashik"><option value="Shirdi"><option value="Mysuru"><option value="Coorg"><option value="Ooty"><option value="Kodaikanal"><option value="Madurai"><option value="Rameswaram"><option value="Kanyakumari"><option value="Kochi"><option value="Munnar"><option value="Alleppey"><option value="Thiruvananthapuram"><option value="Visakhapatnam"><option value="Tirupati"><option value="Puducherry"></datalist>
+
+<div class="wrap" id="offer"></div>
+<section class="near"><div class="wrap"><h2>Explore India</h2><div class="tiles">{{INDIA}}</div><p class="more"><a class="btn line" href="/places/">See all {{NI}} places in India</a></p>
+<h2 style="margin-top:64px">Explore the world</h2><div class="tiles">{{WORLD}}</div><p class="more"><a class="btn line" href="/places/#world">See {{NW}} places in {{NC}} countries</a></p></div></section>
+<section id="packages"><div class="wrap">
+  <h2>Trips ready to book</h2>
+  <p class="lead-in">Every plan can be changed. Prices are starting estimates per person on twin sharing, without flights or trains. Your dates decide the final quote.</p>
+  <div class="filters"><div class="regions" id="regions" role="group" aria-label="Region"></div>
+  <div class="sel"><label class="f "><span>Trip type</span><select id="fTag"><option value="">All types</option><option>Family</option><option>Honeymoon</option><option>Pilgrimage</option><option>Adventure</option><option>Budget</option><option>Luxury</option></select></label><label class="f "><span>Nights</span><select id="fN"><option value="">Any length</option><option value="0-3">Up to 3 nights</option><option value="4-5">4 to 5 nights</option><option value="6-30">6 nights or more</option></select></label><label class="f "><span>Price per person</span><select id="fP"><option value="">Any price</option><option>10000</option><option>15000</option><option>20000</option><option>30000</option></select></label><label class="f "><span>Sort by</span><select id="fS"><option value="">Our order</option><option value="p">Lowest price first</option><option value="n">Shortest first</option></select></label></div></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="cards" id="cards"></div>
+  <p class="more"><button class="btn line" id="more" type="button">Show more trips</button></p>
+</div></section>
+
+<section class="states" id="states"><div class="wrap"><h2>Browse by state</h2><ul id="stateList"></ul></div></section>
+
+<section class="how" id="how"><div class="wrap"><h2>How it works</h2><ol>
+<li><h3>Tell us the trip</h3><p>Place, dates, how many people and your budget. It takes about a minute.</p></li>
+<li><h3>Get a plan and price</h3><p>We send a day-wise plan with hotels and the cab. Ask for changes until it fits.</p></li>
+<li><h3>Confirm and go</h3><p>You see the full price and what it covers before you pay.</p></li></ol></div></section>
+
+<section class="ask" id="plan"><div class="wrap"><div><h2>Not sure where to go?</h2><p class="lead-in">Tell us what kind of break you need, like mountains with parents or a beach under ₹15,000. We will suggest two or three trips.</p></div>
+<div class="sheet"><form data-lead="callback"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="grid"><label class="f "><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required></label><label class="f "><span>Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required></label><label class="f w4"><span>What are you looking for?</span><textarea name="Looking for" rows="3" maxlength="500" required placeholder="5 days in June, two adults and a child, somewhere cool"></textarea></label><button class="btn w4" type="submit">Send</button></div></form></div></div></section>
+
+<section><div class="wrap faq"><h2>Before you ask</h2>
+<details><summary>Is the price shown the final price?</summary><p>No, it is a starting estimate. Season, hotel, group size and pickup city change it. GST of 5% is extra on India packages. Your quote shows the full amount.</p></details>
+<details><summary>Can I change the itinerary?</summary><p>Yes. Add a day, drop a stop or change the hotel. We send a new price for the new plan.</p></details>
+<details><summary>Do you book flights?</summary><p>You can search live fares here and book on the airline or travel site that offers the fare. We can time your package around it.</p></details>
+<details><summary>Do I need permits?</summary><p>Some places need them, including Tawang, Nagaland, Lakshadweep and parts of Sikkim and Ladakh. We tell you what is needed with your quote.</p></details>
+</div></section>
+</main>
+{{FOOT}}
+<div class="bar"><a class="btn wa" data-wa="Hi TripNestX! I want to plan a trip.">WhatsApp</a><a class="btn" href="#book">Get a quote</a></div>
+<script>
+const fly = $('#p-flight form');
+const fillAirports = q => { const w = plain(q); $('#airports').innerHTML = AIRPORTS.filter(a => !w || (' ' + plain(a)).includes(' ' + w)).slice(0, w ? 15 : 60).map(a => '<option value="' + esc(a) + '">').join(''); };
+fillAirports('');
+$$('[list=airports]').forEach(i => { i.addEventListener('focus', loadAirports); i.addEventListener('input', () => loadAirports().then(() => fillAirports(i.value))); });
+// links such as /?from=DEL&to=GOI#book
+const link = new URLSearchParams(location.search);
+if (link.get('to')) loadAirports().then(() => {
+  const full = c => AIRPORTS.find(a => a.endsWith('(' + String(c).toUpperCase() + ')')) || '';
+  openTab($('#t-flight')); fly.elements.From.value = full(link.get('from')); fly.elements.To.value = full(link.get('to'));
+  $('#book').scrollIntoView({ block: 'center' }); fly.elements[fly.elements.From.value ? 'Depart' : 'From'].focus({ preventScroll: true });
+});
+const tabs = $$('[role=tab]');
+function openTab(t, focus) {
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+  if (focus) t.focus();
+}
+tabs.forEach((t, i) => { t.onclick = () => openTab(t); t.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) openTab(tabs[(i + d + tabs.length) % tabs.length], true); }; });
+
+let all = [], region = 'All India', state = '', shown = 9;
+const REGIONS = ['All India', 'North', 'West', 'South', 'East', 'Northeast', 'Central', 'Islands', 'International'];
+const F = { tag: $('#fTag'), n: $('#fN'), p: $('#fP'), s: $('#fS') };
+$$('#fP option').forEach(o => { if (o.value) { const v = o.value; o.textContent = 'Under ' + inr(v); o.value = v; } });
+function list() {
+  let r = all.filter(p => region === 'All India' ? p.country === 'India' : p.region === region);
+  if (state) r = r.filter(p => p.state === state);
+  if (F.tag.value) r = r.filter(p => p.tags.includes(F.tag.value));
+  if (F.n.value) { const [a, b] = F.n.value.split('-').map(Number); r = r.filter(p => p.duration.nights >= a && p.duration.nights <= b); }
+  if (F.p.value) r = r.filter(p => p.startPrice < +F.p.value);
+  if (F.s.value === 'p') r = [...r].sort((a, b) => a.startPrice - b.startPrice);
+  if (F.s.value === 'n') r = [...r].sort((a, b) => a.duration.nights - b.duration.nights);
+  return r;
+}
+function draw() {
+  const r = list();
+  $('#regions').innerHTML = REGIONS.map(x => '<button class="chip" type="button" aria-pressed="' + (x === region && !state) + '">' + x + '</button>').join('');
+  $('#count').textContent = (r.length ? r.length + (r.length === 1 ? ' trip' : ' trips') : 'No trips match. Try a wider price or length, or ask us to plan one') + (state ? ' in ' + state : '');
+  $('#cards').innerHTML = r.slice(0, shown).map(cardHtml).join('');
+  $('#more').hidden = r.length <= shown;
+}
+$('#regions').onclick = e => { const b = e.target.closest('button'); if (!b) return; region = b.textContent; state = ''; shown = 9; draw(); $$('#regions button').find(x => x.textContent === region).focus(); };
+Object.values(F).forEach(s => s.onchange = () => { shown = 9; draw(); });
+$('#more').onclick = () => { const n = shown; shown += 12; draw(); $$('#cards .card')[n]?.focus({ preventScroll: true }); };
+loadPackages().then(d => {
+  all = d; draw();
+  const o = d.find(p => p.departs);
+  if (o) $('#offer').innerHTML = '<a class="offer" href="/trips/' + encodeURIComponent(o.id) + '.html"><img src="' + esc(o.img) + '" alt="' + esc(o.destination) + '" width="800" height="500"><div><h2>' + esc(o.name) + '</h2><p>Leaves Delhi on <b>' + longDate(o.departs) + '</b>. ' + o.duration.nights + ' nights stay, breakfast, dinner and tempo traveller.</p><p class="op"><b>' + inr(o.startPrice) + '</b> per person</p><span class="btn">See the plan and book</span></div></a>';
+  const c = {}; d.forEach(p => { if (p.state) c[p.state] = (c[p.state] || 0) + 1; });
+  $('#stateList').innerHTML = Object.keys(c).sort().map(s => '<li><button type="button" data-s="' + esc(s) + '">' + esc(s) + ' <i>' + c[s] + '</i></button></li>').join('');
+  $('#places').innerHTML = [...new Set(d.flatMap(p => [p.name, p.state || p.country]))].map(x => '<option value="' + esc(x) + '">').join('');
+}).catch(() => { $('#count').textContent = 'Trips could not load. Refresh the page or message us on WhatsApp.'; $('#more').hidden = true; });
+$('#stateList').onclick = e => { const b = e.target.closest('button'); if (!b) return; state = b.dataset.s; region = 'All India'; Object.values(F).forEach(s => s.value = ''); shown = 9; draw(); $('#packages').scrollIntoView(); };
+// old links: index.html?enquiry=Package
+const q = new URLSearchParams(location.search).get('enquiry');
+if (q) { $('#p-holiday [name=Destination]').value = q; $('#book').scrollIntoView(); }
+</script>
+</body>
+</html>

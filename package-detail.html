@@ -4,53 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trip details | TripNestX</title>
-<meta name="description" content="Day-wise plan, inclusions and starting price for this TripNestX holiday.">
+<meta name="description" content="This page has moved.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TripNestX"><meta property="og:title" content="Trip details | TripNestX"><meta property="og:description" content="This page has moved."><meta property="og:url" content="https://www.tripnestx.com/trips/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/config.js"></script>
-<script src="assets/app.js"></script>
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/app.js"></script>
+
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="index.html">TripNest<b>X</b></a>
+  <a class="logo" href="/">TripNest<b>X</b></a>
   <button class="menu" type="button" aria-expanded="false">Menu</button>
-  <nav aria-label="Main"><a href="index.html#packages">Packages</a><a href="index.html#states">States</a><a href="index.html#how">How it works</a><a href="index.html#plan">Plan my trip</a></nav>
+  <nav aria-label="Main"><a href="/search.html">Search</a><a href="/places/">Places</a><a href="/trips/">Trips</a><a href="/#book">Flights and hotels</a></nav>
   <a class="btn wa" data-wa="Hi TripNestX! I want to plan a trip.">WhatsApp us</a>
 </div></header>
-<main id="page"><div class="wrap doc"><p>Loading trip…</p></div></main>
-<footer><div class="wrap"><a class="logo" href="index.html">TripNest<b>X</b></a><a href="https://www.instagram.com/tripnestx" target="_blank" rel="noopener">Instagram</a><a data-wa="Hi TripNestX!">WhatsApp</a><a href="tel:+919696171875">+91 96961 71875</a><a href="mailto:abhishekshukla59701@gmail.com">Email</a><a href="privacy.html">Privacy policy</a><a href="admin.html" rel="nofollow">Owner login</a><p>© 2026 TripNestX</p></div></footer>
-<div class="bar"><a class="btn wa" data-wa="Hi TripNestX! I want to plan a trip.">WhatsApp</a><a class="btn" href="#quote">Get a quote</a></div>
-<script>
-const ul = a => '<ul>' + a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
-loadPackages().then(all => {
-  const p = all.find(x => x.id === new URLSearchParams(location.search).get('id'));
-  if (!p) { $('#page').innerHTML = '<div class="wrap doc"><h1>We could not find that trip</h1><p><a href="index.html#packages">See all trips</a></p></div>'; return; }
-  document.title = p.name + ' | TripNestX';
-  const tiers = Object.values(p.pricing), place = p.state || p.country;
-  const near = all.filter(x => x.id !== p.id && (p.state ? x.region === p.region : x.region === 'International')).sort((a, b) => (b.state === p.state) - (a.state === p.state) || Math.abs(a.startPrice - p.startPrice) - Math.abs(b.startPrice - p.startPrice)).slice(0, 3);
-  $('#page').innerHTML = `
-  <div class="phero"><img src="${esc(p.img.replace('w=800&h=500', 'w=1600&h=800'))}" alt="${esc(p.destination)}"><div class="wrap"><h1>${esc(p.name)}</h1><p>${esc(place)}, ${p.duration.nights} nights and ${p.duration.days} days</p></div></div>
-  <div class="wrap pbody"><div>
-    <h2>About this trip</h2><p>${esc(p.overview)}</p>${ul(p.highlights)}
-    ${p.best ? '<h2>Best time to go</h2><p>' + esc(p.best) + '</p>' : ''}
-    <h2>Day by day</h2><p class="hint">Drive times are estimates. The order can change with weather, traffic and opening hours.</p>${p.itinerary.map(d => `<div class="day"><b>Day ${d.day}</b><div><h3>${esc(d.title)}</h3>${d.plan ? '<dl>' + d.plan.map(([k, v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('') + '</dl>' : '<p>' + esc(d.desc) + '</p>'}${d.tip ? '<p class="tip"><b>Tip</b> ' + esc(d.tip) + '</p>' : ''}<p class="hint">${[d.meals && 'Meals: ' + esc(d.meals), d.stay && 'Night: ' + esc(d.stay)].filter(Boolean).join('. ')}</p></div></div>`).join('')}
-    ${p.know ? '<h2>Good to know</h2>' + ul(p.know) : ''}
-    <div class="two"><div><h2>Included</h2>${ul(p.inclusions)}</div><div><h2>Not included</h2>${ul(p.exclusions)}</div></div>
-  </div>
-  <aside class="side" id="quote"><form data-lead="package"><input type="hidden" name="Package" value="${esc(p.name)}"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <fieldset class="tier"><legend class="hint" style="margin-bottom:8px">${p.departs ? 'Price per person' : 'Starting estimate per person'}</legend>${tiers.map((t, i) => `<label><input type="radio" name="Hotel level" value="${esc(t.label)} (${p.departs ? '' : 'from '}${inr(t.price)})" ${i ? '' : 'checked'}>${esc(t.label)}<b>${inr(t.price)}</b></label>`).join('')}</fieldset>
-    <div class="grid">
-      <label class="f"><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required></label>
-      <label class="f"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="98765 43210" required></label>
-      ${p.departs ? '<div class="f"><span>Leaves Delhi</span><b class="fix">' + longDate(p.departs) + '</b><input type="hidden" name="Travel date" value="' + p.departs + '"></div>' : '<label class="f"><span>Start date</span><input name="Travel date" type="date" min="' + today() + '"></label>'}
-      <label class="f"><span>Travellers</span><select name="Travellers">${Array.from({ length: 20 }, (_, i) => '<option' + (i === 1 ? ' selected' : '') + '>' + (i + 1) + '</option>').join('')}</select></label>
-      ${p.departs ? '' : '<label class="f w4"><span>Pickup city</span><input name="Pickup city" maxlength="80"></label>'}
-      <button class="btn w4" type="submit">${p.departs ? 'Request my seat' : 'Get my quote'}</button>${p.departs ? '<p class="hint w4">We will call you to confirm your seat, the pickup point and the time. Pay nothing until then.</p>' : ''}
-    </div></form></aside></div>
-  <section class="states"><div class="wrap"><h2>You may also like</h2><div class="cards" style="margin-top:28px">${near.map(cardHtml).join('')}</div></div></section>`;
-}).catch(() => { $('#page').innerHTML = '<div class="wrap doc"><h1>This trip could not load</h1><p>Refresh the page, or message us on WhatsApp.</p></div>'; });
-</script>
+<main><div class="wrap doc"><h1>Opening your trip</h1><p><a href="/trips/">See all trips</a></p></div></main>
+<footer><div class="wrap"><a class="logo" href="/">TripNest<b>X</b></a><a href="/places/">All places</a><a href="/trips/">All trips</a><a href="https://www.instagram.com/tripnestx" target="_blank" rel="noopener">Instagram</a><a data-wa="Hi TripNestX!">WhatsApp</a><a href="tel:+919696171875">+91 96961 71875</a><a href="mailto:abhishekshukla59701@gmail.com">Email</a><a href="/privacy.html">Privacy policy</a><a href="/credits.html">Photo credits</a><a href="/admin.html" rel="nofollow">Owner login</a><p>© 2026 TripNestX</p></div></footer>
+<div class="bar"><a class="btn wa" data-wa="Hi TripNestX! I want to plan a trip.">WhatsApp</a><a class="btn" href="/#book">Get a quote</a></div>
+<script>const i=new URLSearchParams(location.search).get('id');location.replace(/^[a-z0-9-]+$/.test(i||'')?'/trips/'+i+'.html':'/trips/');</script>
 </body>
 </html>
