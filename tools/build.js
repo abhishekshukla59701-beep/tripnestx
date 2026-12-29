@@ -57,6 +57,7 @@ const shell=({url,title,desc,img,body,ld,index=true,cta='#quote',script=''})=>`<
 <meta name="description" content="${esc(desc)}">
 ${index?`<link rel="canonical" href="${SITE}${url}">`:'<meta name="robots" content="noindex">'}
 <meta property="og:type" content="website"><meta property="og:site_name" content="TripNestX"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${url}">${img?`<meta property="og:image" content="${esc(img)}"><meta name="twitter:card" content="summary_large_image">`:''}
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">

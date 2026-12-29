@@ -19,7 +19,7 @@ h2{font-size:clamp(28px,4vw,42px);font-weight:700}
 
 .top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
-.logo{font:800 25px var(--head);letter-spacing:-.03em;color:var(--ink);text-decoration:none}.logo b{color:var(--brand)}
+.logo{font:800 25px var(--head);letter-spacing:-.03em;color:var(--ink);text-decoration:none}.logo b{color:var(--brand)}.logo{display:inline-flex;align-items:center;white-space:nowrap}.logo::before{content:'';width:42px;height:38px;margin-right:9px;flex:none;background:url(/assets/logo-mark.svg) center/contain no-repeat}
 .top nav{display:flex;gap:24px;margin-left:auto}
 .top nav a{text-decoration:none;font-weight:600;color:var(--ink);padding:10px 0}
 .top nav a:hover{color:var(--brand)}
@@ -85,7 +85,7 @@ section{padding:clamp(56px,8vw,92px) 0}
 .faq summary{padding:18px 0;font:700 19px var(--head);color:var(--ink);cursor:pointer}.faq details p{padding-bottom:18px;max-width:68ch}
 footer{background:#081220;color:#A9B7C6;padding:44px 0 40px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center}
-footer .logo{color:#fff}footer .logo b{color:#FF7A4D}footer a{color:#DCE4EC}footer p{width:100%;font-size:14px}
+footer .logo{color:#fff}footer .logo::before{background-image:url(/assets/logo-mark-white.svg)}footer .logo b{color:#FF7A4D}footer a{color:#DCE4EC}footer p{width:100%;font-size:14px}
 .bar{display:none}
 
 .phero{position:relative;min-height:440px;display:flex;align-items:flex-end;isolation:isolate;background:var(--ink);padding:40px 0}

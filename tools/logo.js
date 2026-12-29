@@ -1,0 +1,20 @@
+// The one TripNestX logo. node tools/logo.js <folder> writes the site SVG files and renders the PNG set into <folder>.
+const fs=require('fs'),path=require('path'),{execFile}=require('child_process');
+const A=path.join(__dirname,'../assets/'),R=path.join(__dirname,'../'),OUT=path.resolve(process.argv[2]||'logo-out');fs.mkdirSync(OUT,{recursive:true});
+const plane=(fold,gap)=>`<path d="M308 302 572 228 374 334z" fill="#F4631E" stroke="${gap}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M572 228 477 410 410 352z" fill="#D63B06" stroke="${gap}" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/><path d="M410 352 447 384 391 425z" fill="#F4631E"/><path d="M374 334 572 228 410 352 391 425z" fill="${fold}"/>`;
+const ring=(c,w=9)=>`<path d="M464 220A136 136 0 1 0 524 388" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="M350 366 252 430 355 376zM362 390 274 446 366 400z" fill="#F4631E" stroke="#F4631E" stroke-width="3" stroke-linejoin="round"/>`;
+const svg=(vb,s)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${s}</svg>`;
+const VB='244 184 336 304',mark=svg(VB,ring('#0E1B2C')+plane('#0E1B2C','#fff')),white=svg(VB,ring('#fff')+plane('#fff','#0E1B2C'));
+const icon=svg('0 0 64 64',`<rect width="64" height="64" rx="14" fill="#fff"/><g transform="translate(-51.6 -30) scale(.19)">${plane('#0E1B2C','#fff')}</g>`);
+fs.writeFileSync(A+'logo-mark.svg',mark);fs.writeFileSync(A+'logo-mark-white.svg',white);fs.writeFileSync(R+'favicon.svg',icon);
+const F='<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=block" rel=stylesheet><style>*{margin:0}body{overflow:hidden;font:800 100px/1 "Bricolage Grotesque";letter-spacing:-.03em}svg{display:block}</style>';
+const stack=(m,c,x,bg)=>F+`<body style="background:${bg};width:1080px;height:1080px;color:${c};text-align:center"><div style="width:640px;margin:0 auto;padding-top:150px">${m}</div><div style="font-size:178px;margin-top:28px">TripNest<span style="color:${x}">X</span></div>`;
+const wide=(m,c,x,bg)=>F+`<body style="background:${bg};width:1600px;height:500px;color:${c};display:flex;align-items:center;justify-content:center;gap:40px"><div style="width:380px">${m}</div><div style="font-size:236px">TripNest<span style="color:${x}">X</span></div>`;
+const sq=(px,pad)=>`<!doctype html><style>*{margin:0}body{background:#fff}svg{display:block;width:${px-2*pad}px;padding:${pad}px}</style>`+icon.replace('rx="14"','');
+const J=[['dp',stack(mark,'#0E1B2C','#D63B06','#fff'),1080,1080],['dp-dark',stack(white,'#fff','#FF7A4D','#0E1B2C'),1080,1080],['logo-white-bg',wide(mark,'#0E1B2C','#D63B06','#fff'),1600,500],['logo-dark-bg',wide(white,'#fff','#FF7A4D','#0E1B2C'),1600,500],['logo-transparent',wide(mark.replace(/ stroke="#fff"/g,' stroke="none"'),'#0E1B2C','#D63B06','transparent'),1600,500],['icon-512',sq(512,0),512,512]];
+const E='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',u=f=>'file:///'+f.replace(/\\/g,'/');
+const shot=(h,o,w,ht,k)=>new Promise(r=>{const f=path.join(OUT,o+'.html');fs.writeFileSync(f,h);execFile(E,['--headless=new','--disable-gpu','--hide-scrollbars','--allow-file-access-from-files','--default-background-color=00000000','--virtual-time-budget=6000',`--window-size=${w},${ht}`,'--user-data-dir='+path.join(OUT,'p'+k),'--screenshot='+path.join(OUT,o+'.png'),u(f)],{timeout:40000},()=>{fs.unlinkSync(f);r()})});
+(async()=>{await Promise.all([0,1,2].map(async k=>{for(let i=k;i<J.length;i+=3)await shot(J[i][1],J[i][0],J[i][2],J[i][3],k)}));
+const im=(n,w,s='')=>`<img src="${u(path.join(OUT,n+'.png'))}" width=${w} style="${s}">`;
+await shot(`<body style="margin:0;background:#8d99a6;display:flex;flex-wrap:wrap;gap:16px;padding:16px;align-items:center">${im('dp',300,'border-radius:50%')}${im('dp',110,'border-radius:50%')}${im('dp',40,'border-radius:50%')}${im('dp-dark',300,'border-radius:50%')}${im('icon-512',96)}${im('icon-512',32)}${im('icon-512',16)}${im('logo-white-bg',440)}${im('logo-dark-bg',440)}${im('logo-transparent',300)}`,'sheet',1200,560,0);
+})();
